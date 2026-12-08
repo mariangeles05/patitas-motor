@@ -1,6 +1,6 @@
 # Bitácora
 
-## Day 1 – Linked nodes
+## MiniReto 1 – Linked nodes
 
 ### Diagram
 

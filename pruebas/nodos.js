@@ -1,12 +1,30 @@
-const attention = require("../src/Nodo.js");
+const Nodo = require("../src/Nodo.js");
 
-const attention1 = new attention("02/02", "Vacunación", "Dr. Rios", 85000);
-const attention2 = new attention("15/03", "Control de peso", "Dra. Gómez", 40000);
-const attention3 = new attention("20/05", "Limpieza dental ", "Dr. Rios", 150000);
+const pesos = (valor) => "$" + valor.toLocaleString("es-CO");
 
-attention1.siguientes = attention2;
-attention2.siguientes = attention3;
-attention3.siguientes = null;
+const vacunacion = new Nodo({ fecha: "02/02", motivo: "Vacunación", veterinario: "Dra. Ríos", costo: 85000 });
+const controlPeso = new Nodo({ fecha: "15/03", motivo: "Control de peso", veterinario: "Dr. Gómez", costo: 40000 });
+const limpiezaDental = new Nodo({ fecha: "20/05", motivo: "Limpieza dental", veterinario: "Dra. Ríos", costo: 150000 });
 
-console.log("Lista de atenciones:",attention1);
+vacunacion.siguiente = controlPeso;
+controlPeso.siguiente = limpiezaDental;
 
+const cabeza = vacunacion;
+
+console.log("Historial de Lola (gata, 4 años)");
+
+let actual = cabeza;
+while (actual !== null) {
+  const { fecha, motivo, veterinario, costo } = actual.dato;
+  console.log(`${fecha} | ${motivo} | ${veterinario} | ${pesos(costo)}`);
+  actual = actual.siguiente;
+}
+
+let total = 0;
+actual = cabeza;
+while (actual !== null) {
+  total += actual.dato.costo;
+  actual = actual.siguiente;
+}
+
+console.log(`Costo total: ${pesos(total)}`);
