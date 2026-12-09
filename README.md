@@ -12,10 +12,26 @@ cd patitas-motor
 node pruebas/nodos.js
 ```
 
-Expected output: Lola's 3 visits in chronological order and a total cost of $275.000.
 
-## What's inside
+That prints the history of each pet with its number of visits, total cost and last vaccination.
 
-- `src/Nodo.js`: the `Nodo` class, with `dato` (the visit) and `siguiente` (the next node, `null` at the end).
-- `pruebas/nodos.js`: links 3 visits of Lola (cat, 4 years old) by hand, keeps the first one as `cabeza`, prints them with a `while` loop and adds up the total cost in a second traversal.
-- `bitacora.md`: the node diagram and what happens when a link is lost.
+Tests:
+
+```bash
+node pruebas/nodos.js
+node pruebas/lista.js
+node pruebas/casosBorde.js
+```
+
+## Structures
+
+- `Nodo` (`src/Nodo.js`): holds one visit (`dato`) and a reference to the next node (`siguiente`).
+- `ListaEnlazada` (`src/ListaEnlazada.js`): keeps `cabeza`, `cola` and `tamanio`. It adds at the start and at the end in O(1), and can traverse, search, insert after a node and delete.
+- `RegistroClinico` (`src/RegistroClinico.js`): a `Map` with one `ListaEnlazada` per pet.
+
+## Files
+
+- `src/datos.js`: the visits digitized so far.
+- `src/reporte.js`: the report for the clinic.
+- `pruebas/`: manual nodes, insertion tests and edge case tests.
+- `bitacora.md`: diagrams, edge cases, complexities and the list vs array comparison.

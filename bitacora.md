@@ -132,3 +132,21 @@ All run with `node pruebas/casosBorde.js`, checking `cabeza`, `cola`, `tamanio` 
 ### Why deleting the tail needs a traversal
 
 After deleting the tail, the new tail is the node before it. `cola` points to the last node, but nodes only point forward, so the last node does not know which node comes before it. The only way to find it is to walk from `cabeza` keeping `anterior`, which is O(n). A doubly linked list, where every node also has `anterior`, would make it O(1).
+
+## MiniReto 4 – Clinical registry (v0.1)
+
+`RegistroClinico` keeps a `Map` from pet name to its own `ListaEnlazada`. `registrarAtencion` creates the history the first time a pet appears and adds each visit at the end, so every history stays in chronological order. `node src/reporte.js` prints each history, its number of visits, its total cost and its last vaccination.
+
+The last vaccination is found with `buscar`, not with indexes. Each pet has at most one vaccination in the data, so the first match is also the last one.
+
+### Linked list vs array
+
+| Operation | ListaEnlazada | Array | Why |
+|-----------|---------------|-------|-----|
+| Add at the end | O(1) | O(1) amortized (`push`) | The list uses `cola`; the array sometimes has to grow its memory. |
+| Add at the start | O(1) | O(n) (`unshift`) | The list only moves `cabeza`; the array shifts every element one position. |
+| Access visit number k | O(n) | O(1) | The list walks k nodes from `cabeza`; the array jumps straight to the index. |
+| Search | O(n) | O(n) | Both check the items one by one. |
+| Remove the first | O(1) | O(n) (`shift`) | The list moves `cabeza` to the next node; the array shifts every element. |
+
+The list wins when the history grows at the start or end, as in Patitas. The array wins when you need a specific position.
