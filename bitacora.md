@@ -84,3 +84,51 @@ In an empty list both methods make `cabeza` and `cola` point to the same new nod
 | `obtenerTamanio` | O(1) | `tamanio` is updated on every insert, so nothing is counted. |
 
 `node pruebas/lista.js` runs the six cases. After each one it checks `aArreglo()`, `cabeza`, `cola`, `tamanio`, and that `tamanio` equals the real number of nodes.
+
+## MiniReto 3 – Search, insert after and delete
+
+### Before coding: the three deletion cases
+
+```
+Delete the head (A)
+  before: cabeza -> [A] -> [B] -> [C] -> null
+  after:  cabeza -> [B] -> [C] -> null
+  change: cabeza = A.siguiente
+
+Delete a middle node (B)
+  before: cabeza -> [A] -> [B] -> [C] -> null
+  after:  cabeza -> [A] -> [C] -> null
+  change: anterior.siguiente = actual.siguiente  (A now points to C)
+
+Delete the tail (C)
+  before: cabeza -> [A] -> [B] -> [C] -> null     cola -> C
+  after:  cabeza -> [A] -> [B] -> null            cola -> B
+  change: B.siguiente = null, cola = anterior
+```
+
+If the deleted node is the only one, `cabeza` and `cola` both become `null`.
+
+### Edge cases
+
+All run with `node pruebas/casosBorde.js`, checking `cabeza`, `cola`, `tamanio` and the real node count after each one.
+
+| Case | Returns | List after |
+|------|---------|------------|
+| Delete in an empty list | `null` | `[]`, nothing changes |
+| Delete the only node | the data | `[]`, `cabeza` and `cola` are `null` |
+| Delete the head | the data | `[B, C]`, `cabeza` is B |
+| Delete the tail | the data | `[A, B]`, `cola` is B and `B.siguiente` is `null` |
+| Delete something that does not exist | `null` | unchanged |
+| Insert after the tail | `true` | `[A, B, C, D]`, `cola` is D |
+
+### Complexity
+
+| Method | Time | Why |
+|--------|------|-----|
+| `buscar` | O(n) | In the worst case it checks every node. |
+| `insertarDespuesDe` | O(n) | Finding the node is O(n); linking the new one is O(1). |
+| `eliminar` | O(n) | Finding the node and its previous one is O(n); relinking is O(1). |
+
+### Why deleting the tail needs a traversal
+
+After deleting the tail, the new tail is the node before it. `cola` points to the last node, but nodes only point forward, so the last node does not know which node comes before it. The only way to find it is to walk from `cabeza` keeping `anterior`, which is O(n). A doubly linked list, where every node also has `anterior`, would make it O(1).
