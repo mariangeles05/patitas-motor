@@ -187,3 +187,26 @@ Measured with `console.time` (`node pruebas/medirCola.js`):
 | Size and empty check | O(1) | O(1) |
 
 **Why the difference.** `shift()` removes position 0 and then moves every remaining element one position to the left, so each call costs O(n) and emptying 100,000 turns costs about n²/2 moves. `desencolar()` only moves `frente` to the next node; nothing else changes, so it stays O(1). `push` was a bit faster than `encolar` because `encolar` creates a new `Nodo` per turn, but that cost is constant and does not grow with the queue.
+
+## MiniReto 6 – Reception with urgent and general queues
+
+### Manual calculation (before coding)
+
+One room, 20 minutes per visit. Urgent visits go first; inside each type, first come, first served. Only pets that have already arrived can be called. When a pet arrives at the same minute the room becomes free, it is registered before calling the next one.
+
+| Room free at | Waiting (urgent / general) | Called | Arrived | Starts | Wait |
+|--------------|----------------------------|--------|---------|--------|------|
+| 8:00 | – / Toby | Toby | 8:00 | 8:00 | 0 min |
+| 8:20 | Luna / Max, Simón | Luna | 8:10 | 8:20 | 10 min |
+| 8:40 | Kira / Max, Simón, Nala | Kira | 8:25 | 8:40 | 15 min |
+| 9:00 | Rocky / Max, Simón, Nala | Rocky | 9:00 | 9:00 | 0 min |
+| 9:20 | – / Max, Simón, Nala | Max | 8:05 | 9:20 | 75 min |
+| 9:40 | – / Simón, Nala | Simón | 8:20 | 9:40 | 80 min |
+| 10:00 | – / Nala | Nala | 8:40 | 10:00 | 80 min |
+
+- Urgent average: (10 + 15 + 0) / 3 = **8.33 min**
+- General average: (0 + 75 + 80 + 80) / 4 = **58.75 min**
+
+### Program vs manual calculation
+
+`node src/simulacion.js` gives the same order, the same start times, the same waits and the same two averages, so there was no error to document. The key decision is Rocky: he arrives at 9:00, exactly when the room becomes free. Because arrivals are registered before calling, he is attended at 9:00. If the program called first, Max would have been attended at 9:00 while an urgent case was waiting.
