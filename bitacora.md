@@ -150,3 +150,40 @@ The last vaccination is found with `buscar`, not with indexes. Each pet has at m
 | Remove the first | O(1) | O(n) (`shift`) | The list moves `cabeza` to the next node; the array shifts every element. |
 
 The list wins when the history grows at the start or end, as in Patitas. The array wins when you need a specific position.
+
+## MiniReto 5 – Queue (FIFO)
+
+### State of the queue
+
+```
+encolar Lola    frente -> [Lola] -> null                     final -> Lola
+encolar Toby    frente -> [Lola] -> [Toby] -> null            final -> Toby
+encolar Mía     frente -> [Lola] -> [Toby] -> [Mía] -> null   final -> Mía
+desencolar      frente -> [Toby] -> [Mía] -> null             final -> Mía   (returns Lola)
+```
+
+Enqueuing only touches `final`; dequeuing only touches `frente`. When the last turn leaves, both become `null`.
+
+### Tests
+
+`node pruebas/cola.js` enqueues five turns and they leave in the exact order they arrived. Dequeuing an empty queue returns `null` and leaves `frente` and `final` as `null` and the size at 0.
+
+### Queue vs array with 100,000 turns
+
+Measured with `console.time` (`node pruebas/medirCola.js`):
+
+| Implementation | Enqueue 100,000 | Dequeue 100,000 |
+|----------------|-----------------|-----------------|
+| `Cola` (nodes) | 27.7 ms | 2.8 ms |
+| Array (`push` / `shift`) | 8.2 ms | 733.6 ms |
+
+### Complexity
+
+| Operation | `Cola` | Array |
+|-----------|--------|-------|
+| Enqueue (`encolar` / `push`) | O(1) | O(1) amortized |
+| Dequeue (`desencolar` / `shift`) | O(1) | O(n) |
+| See the front (`verFrente` / `[0]`) | O(1) | O(1) |
+| Size and empty check | O(1) | O(1) |
+
+**Why the difference.** `shift()` removes position 0 and then moves every remaining element one position to the left, so each call costs O(n) and emptying 100,000 turns costs about n²/2 moves. `desencolar()` only moves `frente` to the next node; nothing else changes, so it stays O(1). `push` was a bit faster than `encolar` because `encolar` creates a new `Nodo` per turn, but that cost is constant and does not grow with the queue.
