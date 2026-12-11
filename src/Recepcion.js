@@ -15,13 +15,17 @@ class Recepcion {
     }
 
     llamarSiguiente() {
+        if (!this.hayEspera()) {
+            console.log("Aviso: no hay mascotas en la sala de espera.");
+            return null;
+        }
+
         if (!this.urgencias.estaVacia()) {
             return this.urgencias.desencolar();
         }
 
         return this.generales.desencolar();
     }
-
     hayEspera() {
         return !this.urgencias.estaVacia() || !this.generales.estaVacia();
     }

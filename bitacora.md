@@ -244,3 +244,26 @@ Each action is stored as `{ tipo, mascota, atencion }`. To undo `agregar`, the e
 | 8. rehacer | [A, B, C] | [agregar C, agregar B, agregar A] | [] |
 
 Step 7 is a new action, so it empties the redo stack, and the last `rehacer` does nothing (returns `null`). Undo and redo with empty stacks also return `null` without errors.
+
+## MiniReto 8 – Integrated simulation (v0.2)
+
+`node src/simulacion.js` runs the whole Saturday morning: pets arrive, the reception calls them with the urgent-first policy, and each finished visit is saved in the pet's history through the `Editor`. The histories from Day 1 are loaded first, so Toby ends with 4 visits.
+
+### Simulated error
+
+When Max is attended, his visit is saved in Simón's history by mistake. The error is detected, `deshacer()` removes it from Simón, and the visit is saved again in Max's history. At the end the program checks that all 7 Saturday visits are in the right histories and that Simón has only his own.
+
+### Safety check
+
+Calling the next pet with an empty waiting room prints a warning and returns `null` instead of failing.
+
+### Structures of the engine
+
+| Structure | Principle | Use in Patitas | Main operations |
+|-----------|-----------|----------------|-----------------|
+| `ListaEnlazada` | Sequential | Each pet's clinical history | Add at start/end O(1); search, insert after, delete O(n) |
+| `Cola` | FIFO | Waiting line at reception | `encolar`, `desencolar`, `verFrente` O(1) |
+| `Pila` | LIFO | Undo and redo stacks | `apilar`, `desapilar`, `verTope` O(1) |
+| `RegistroClinico` | Map of lists | One history per pet | Find a history O(1); register a visit O(1) |
+| `Recepcion` | Two FIFO queues with priority | Urgent before general | `registrarLlegada`, `llamarSiguiente` O(1) |
+| `Editor` | Two LIFO stacks | Undo/redo of the receptionist | `agregar` O(1); `eliminar` O(n); undo/redo of `agregar` O(n) (it deletes a visit), of `eliminar` O(n) (it inserts after a visit) |

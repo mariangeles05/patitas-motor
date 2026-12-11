@@ -18,9 +18,13 @@ That prints the history of each pet with its number of visits, total cost and la
 Tests:
 
 ```bash
+node src/reporte.js
 node pruebas/nodos.js
 node pruebas/lista.js
 node pruebas/casosBorde.js
+node pruebas/cola.js
+node pruebas/medirCola.js
+node pruebas/editor.js
 ```
 
 ## Structures
@@ -28,6 +32,18 @@ node pruebas/casosBorde.js
 - `Nodo` (`src/Nodo.js`): holds one visit (`dato`) and a reference to the next node (`siguiente`).
 - `ListaEnlazada` (`src/ListaEnlazada.js`): keeps `cabeza`, `cola` and `tamanio`. It adds at the start and at the end in O(1), and can traverse, search, insert after a node and delete.
 - `RegistroClinico` (`src/RegistroClinico.js`): a `Map` with one `ListaEnlazada` per pet.
+`Recepcion`: two queues, urgent and general; urgent visits go first.
+- `Pila`: LIFO stack with O(1) operations.
+- `Editor`: wraps `RegistroClinico` with `agregar`, `eliminar`, `deshacer` and `rehacer`.
+
+## Versions
+
+| Tag | Day | What it contains |
+|-----|-----|------------------|
+| `v0.1` | 1 | Linked list, edge cases, clinical registry and list vs array table. |
+| `v0.2` | 2 | Queues, stacks, undo/redo and the Saturday simulation. |
+
+The log of decisions, diagrams and complexities is in `bitacora.md`.
 
 ## Files
 
