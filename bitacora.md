@@ -210,3 +210,37 @@ One room, 20 minutes per visit. Urgent visits go first; inside each type, first 
 ### Program vs manual calculation
 
 `node src/simulacion.js` gives the same order, the same start times, the same waits and the same two averages, so there was no error to document. The key decision is Rocky: he arrives at 9:00, exactly when the room becomes free. Because arrivals are registered before calling, he is attended at 9:00. If the program called first, Max would have been attended at 9:00 while an urgent case was waiting.
+## MiniReto 7 – Stack (LIFO) and undo/redo
+
+### Nodes or array?
+
+`Pila` is built with nodes: `apilar` puts the new node on top and `desapilar` moves `tope` to the next one. Every operation is O(1) in every case and it reuses `Nodo`. An array with `push` and `pop` would also work (O(1) amortized, because it works at the end and never shifts), but sometimes it has to grow its memory, and nodes keep the same model as the rest of the engine.
+
+| Operation | Time |
+|-----------|------|
+| `apilar` | O(1) |
+| `desapilar` | O(1) |
+| `verTope` | O(1) |
+| `estaVacia` | O(1) |
+| `tamanio` | O(1) |
+
+### Reversible actions
+
+Each action is stored as `{ tipo, mascota, atencion }`. To undo `agregar`, the editor deletes that visit. To undo `eliminar`, it puts the visit back after the visit that came before it (`anterior`), or at the start if it was the first one, so the order is not lost. Any new action empties the redo stack.
+
+### Trace
+
+`node pruebas/editor.js` (stacks read from the top, left side):
+
+| Step | History | Undo stack | Redo stack |
+|------|---------|------------|------------|
+| 1. agregar A | [A] | [agregar A] | [] |
+| 2. agregar B | [A, B] | [agregar B, agregar A] | [] |
+| 3. eliminar A | [B] | [eliminar A, agregar B, agregar A] | [] |
+| 4. deshacer | [A, B] | [agregar B, agregar A] | [eliminar A] |
+| 5. deshacer | [A] | [agregar A] | [agregar B, eliminar A] |
+| 6. rehacer | [A, B] | [agregar B, agregar A] | [eliminar A] |
+| 7. agregar C | [A, B, C] | [agregar C, agregar B, agregar A] | [] |
+| 8. rehacer | [A, B, C] | [agregar C, agregar B, agregar A] | [] |
+
+Step 7 is a new action, so it empties the redo stack, and the last `rehacer` does nothing (returns `null`). Undo and redo with empty stacks also return `null` without errors.

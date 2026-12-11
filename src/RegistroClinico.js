@@ -1,25 +1,25 @@
 const ListaEnlazada = require("./ListaEnlazada.js");
 
 class RegistroClinico {
-  constructor() {
-    this.historiales = new Map();
-  }
-
-  registrarAtencion(mascota, atencion) {
-    if (!this.historiales.has(mascota)) {
-      this.historiales.set(mascota, new ListaEnlazada());
+    constructor() {
+        this.historiales = new Map();
     }
 
-    this.historiales.get(mascota).agregarAlFinal(atencion);
-  }
+    registrarAtencion(mascota, atencion) {
+        if (!this.historiales.has(mascota)) {
+            this.historiales.set(mascota, new ListaEnlazada());
+        }
 
-  obtenerHistorial(mascota) {
-    return this.historiales.get(mascota) || null;
-  }
+        this.historiales.get(mascota).agregarAlFinal(atencion);
+    }
 
-  obtenerMascotas() {
-    return [...this.historiales.keys()];
-  }
+    obtenerHistorial(mascota) {
+        return this.historiales.get(mascota) || null;
+    }
+
+    obtenerMascotas() {
+        return [...this.historiales.keys()];
+    }
 }
 
 module.exports = RegistroClinico;
