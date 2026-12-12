@@ -267,3 +267,26 @@ Calling the next pet with an empty waiting room prints a warning and returns `nu
 | `RegistroClinico` | Map of lists | One history per pet | Find a history O(1); register a visit O(1) |
 | `Recepcion` | Two FIFO queues with priority | Urgent before general | `registrarLlegada`, `llamarSiguiente` O(1) |
 | `Editor` | Two LIFO stacks | Undo/redo of the receptionist | `agregar` O(1); `eliminar` O(n); undo/redo of `agregar` O(n) (it deletes a visit), of `eliminar` O(n) (it inserts after a visit) |
+
+## MiniReto 9 – Recursive catalog
+
+### Design
+
+| Function | Base case | Reduction | Combination |
+|----------|-----------|-----------|-------------|
+| `contarServicios` | No subcategories: returns its own services. | Calls itself on each subcategory. | Own services + the count of every subcategory. |
+| `listarCatalogo` | No subcategories: prints its name and services and stops. | Calls itself on each subcategory with `nivel + 1`. | Prints itself first, then its children, indented with `"  ".repeat(nivel)`. |
+| `profundidad` | No subcategories: returns 1. | Calls itself on each subcategory. | 1 + the deepest subcategory. |
+
+Results: 9 services and 3 levels. After adding "Oftalmología" inside "Especializada": 10 services and 4 levels, with no change to the code.
+
+### Call stack: `contarServicios(Cirugías)`
+
+```
+step  call stack (top on the right)          what happens
+1     [Cirugías]                             0 own services
+2     [Cirugías, Esterilización]             base case, returns 2
+3     [Cirugías]                             total = 0 + 2
+4     [Cirugías, Limpieza dental]            base case, returns 1
+5     [Cirugías]                             total = 2 + 1, returns 3
+```
