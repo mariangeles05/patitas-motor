@@ -290,3 +290,20 @@ step  call stack (top on the right)          what happens
 4     [Cirugías, Limpieza dental]            base case, returns 1
 5     [Cirugías]                             total = 2 + 1, returns 3
 ```
+
+## MiniReto 10 – Routes and packages
+
+- `buscarServicio` and `rutaDeServicio` return as soon as they find the service (`return` inside the loop), so the remaining branches are never visited. The route is built on the way back: each level puts its own name in front.
+- Gata: `Patitas › Cirugías › Esterilización › Gata`. Peluquería: `null`.
+- `serviciosEnRango(catalogo, 80000, 150000)` returns 5: Consulta a domicilio, Dermatología, Cardiología, Con anestesia and Triple felina.
+- `precioPaquete` separates the recursive sum (`sumarServicios`) from the discount, applied once: Cirugías = 780,000 × 0.9 = **702,000**.
+
+### The common error: discount in every recursive call
+
+| Level | Wrong (× 0.9 in each call) |
+|-------|----------------------------|
+| Esterilización | 630,000 × 0.9 = 567,000 |
+| Limpieza dental | 150,000 × 0.9 = 135,000 |
+| Cirugías | (567,000 + 135,000) × 0.9 = **631,800** |
+
+The result is 70,200 less than the right price, because services one level down get the discount twice (19 % instead of 10 %), and each extra level adds another discount.
