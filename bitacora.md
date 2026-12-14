@@ -307,3 +307,15 @@ step  call stack (top on the right)          what happens
 | Cirugías | (567,000 + 135,000) × 0.9 = **631,800** |
 
 The result is 70,200 less than the right price, because services one level down get the discount twice (19 % instead of 10 %), and each extra level adds another discount.
+## MiniReto 11 – Recursion on the linked list
+
+- The recursive versions give the same results as the iterative ones for Lola, Toby and Mía (`node pruebas/recursion.js`).
+- **`imprimirAlReves`.** Each call first calls itself with the next node and prints only when that call returns. The call stack keeps every pending node, so when the base case (`null`) is reached, the nodes print from the last to the first. The call stack does the job of an explicit stack.
+- **100,000 visits.** `tamanioRecursivo()` throws `RangeError: Maximum call stack size exceeded`. Each node adds a frame that stays on the call stack until the end of the list, so the memory is O(n), and Node's call stack only fits about 12,000–13,000 frames (measured on my machine).
+
+| Operation | Iterative (time / memory) | Recursive (time / memory) | Official version |
+|-----------|---------------------------|---------------------------|------------------|
+| Size | O(1) / O(1), `tamanio` counter | O(n) / O(n) | Iterative: the counter already has it, and recursion overflows with long lists. |
+| Total cost | O(n) / O(1) | O(n) / O(n) | Iterative: same time, constant memory, no overflow. |
+| Search | O(n) / O(1) | O(n) / O(n) | Iterative: same reason. |
+| Print in reverse | O(n) / O(n), needs an array or stack | O(n) / O(n) | Recursive: both need O(n) memory, it is simpler, and a pet's history is far below 12,000 visits. |
