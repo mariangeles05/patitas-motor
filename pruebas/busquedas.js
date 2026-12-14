@@ -6,7 +6,7 @@ const {
     buscarCategoria,
     precioPaquete,
     serviciosEnRango,
-} = require("../src/catalogo.js");
+} = require("../src/dominio/catalogo.js");
 
 const mostrarServicio = (servicio) => (servicio === null ? null : `${servicio.nombre} ${pesos(servicio.precio)}`);
 const mostrarRuta = (ruta) => (ruta === null ? null : ruta.join(" › "));

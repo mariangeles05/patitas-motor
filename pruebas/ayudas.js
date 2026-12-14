@@ -1,4 +1,4 @@
-const ListaEnlazada = require("../src/ListaEnlazada.js");
+const ListaEnlazada = require("../src/estructuras/ListaEnlazada.js");
 
 const contarNodos = (lista) => {
     let cantidad = 0;

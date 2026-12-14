@@ -1,4 +1,4 @@
-const { catalogo, contarServicios, listarCatalogo, profundidad } = require("../src/catalogo.js");
+const { catalogo, contarServicios, listarCatalogo, profundidad } = require("../src/dominio/catalogo.js");
 
 listarCatalogo(catalogo);
 

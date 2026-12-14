@@ -9,7 +9,8 @@ You need [Node.js](https://nodejs.org) installed. Open a terminal and run:
 ```bash
 git clone https://github.com/mariangeles05/patitas-motor.git
 cd patitas-motor
-node pruebas/nodos.js
+node demo.js
+node pruebas/todo.js
 ```
 
 
@@ -35,19 +36,17 @@ node pruebas/editor.js
 `Recepcion`: two queues, urgent and general; urgent visits go first.
 - `Pila`: LIFO stack with O(1) operations.
 - `Editor`: wraps `RegistroClinico` with `agregar`, `eliminar`, `deshacer` and `rehacer`.
+| | | `eliminar`, `deshacer`, `rehacer` | O(n) |
+| Catalog | Categories inside categories (recursion) | count, list, depth, search, route, package | O(s + c) |
 
-## Versions
+`n` = visits in a history; `s` and `c` = services and categories in the catalog.
 
-| Tag | Day | What it contains |
-|-----|-----|------------------|
-| `v0.1` | 1 | Linked list, edge cases, clinical registry and list vs array table. |
-| `v0.2` | 2 | Queues, stacks, undo/redo and the Saturday simulation. |
 
-The log of decisions, diagrams and complexities is in `bitacora.md`.
+## Folders
 
-## Files
+- `src/estructuras/`: Nodo, ListaEnlazada, Cola, Pila.
+- `src/dominio/`: RegistroClinico, Recepcion, Editor, catalogo.
+- `pruebas/`: tests of each MiniReto and `todo.js`.
+- `bitacora.md`: diagrams, traces, decisions and the week summary.
 
-- `src/datos.js`: the visits digitized so far.
-- `src/reporte.js`: the report for the clinic.
-- `pruebas/`: manual nodes, insertion tests and edge case tests.
-- `bitacora.md`: diagrams, edge cases, complexities and the list vs array comparison.
+Versions: `v0.1` (linked list), `v0.2` (queues and stacks), `v1.0` (recursion and demo).

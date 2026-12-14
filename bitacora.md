@@ -319,3 +319,24 @@ The result is 70,200 less than the right price, because services one level down 
 | Total cost | O(n) / O(1) | O(n) / O(n) | Iterative: same time, constant memory, no overflow. |
 | Search | O(n) / O(1) | O(n) / O(n) | Iterative: same reason. |
 | Print in reverse | O(n) / O(n), needs an array or stack | O(n) / O(n) | Recursive: both need O(n) memory, it is simpler, and a pet's history is far below 12,000 visits. |
+
+## MiniReto 12 – Patitas v1.0
+
+`src/` is split into `estructuras/` and `dominio/`. `node demo.js` shows the five sections and `node pruebas/todo.js` checks a normal and an edge case of each structure.
+
+## Week summary
+
+| MiniReto | Built | Structure and why |
+|----------|-------|-------------------|
+| 1 | Linked nodes | `Nodo`: the minimum piece of a chain. |
+| 2 | List with head and tail | `cola` gives O(1) inserts at the end. |
+| 3 | Search, insert, delete | `anterior` and `actual`, so the chain is never cut. |
+| 4 | Registry (v0.1) | `Map` of lists: one history per pet. |
+| 5 | Waiting line | `Cola` with nodes: O(1) dequeue, unlike `shift()`. |
+| 6 | Urgent cases first | Two queues: priority between them, order inside each. |
+| 7 | Undo and redo | Two stacks: the last action is the first to revert. |
+| 8 | Simulation (v0.2) | Queues, stacks and lists together. |
+| 9 | Nested catalog | Recursion: each category has the catalog's shape. |
+| 10 | Routes and packages | Early return; discount applied once. |
+| 11 | Recursive list | Iterative stays official: recursion overflows the stack. |
+| 12 | Demo and docs (v1.0) | Folders, final tests and product README. |
